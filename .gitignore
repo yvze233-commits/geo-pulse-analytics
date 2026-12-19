@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+
+# Runtime Data, Databases & Service Account Keys
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.xdb
+*service-account*.json
+*credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.bak*

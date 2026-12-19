@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GeoPulse Analytics 39 · 初音未来 × GA4 & GEO 智能分析平台</title>
+  <link rel="stylesheet" href="/app.css?v=v9l">
+</head>
+<body class="miku-studio">
+  <!-- Clean Miku Daylight Lock Screen -->
+  <div class="lock-overlay" id="lock-screen" hidden>
+    <div class="lock-card">
+      <div class="miku-chip"><span>01</span> GEOPULSE ANALYTICS · MIKU 39 EDITION</div>
+      <div class="lock-brand">
+        <img src="/miku-companion.jpg?v=20261218v8" alt="Miku" class="lock-avatar">
+        <div>
+          <span class="lock-sub-eyebrow">GOOGLE ANALYTICS 4 × ECHARTS 5 ENGINE</span>
+          <h1>GeoPulse 智能数据平台</h1>
+        </div>
+      </div>
+      <p class="lock-desc">基于 Google Analytics 4 增长体系与 Apache ECharts 5 全面重构：同比双曲线、桑基路径探索、实时中国地图、6 阶梯形漏斗与初音智能洞察。</p>
+      <form id="lock-form" class="lock-form">
+        <label for="lock-input" class="sr-only">访问口令</label>
+        <input id="lock-input" type="password" placeholder="请输入控制台访问口令" autocomplete="current-password" required>
+        <button type="submit" class="btn-miku">进入数据平台 →</button>
+      </form>
+      <p class="lock-err" id="lock-err" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="app-shell" id="app-shell" hidden>
+    <div class="backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Left Miku Studio Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-top-bar" aria-hidden="true"></div>
+
+      <div class="sidebar-head">
+        <div class="brand-avatar-wrap">
+          <img src="/miku-companion.jpg?v=20261218v8" alt="Miku 39" class="brand-avatar">
+          <span class="brand-online-dot" title="实时监控在线"></span>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-name">GeoPulse <em>39</em></div>
+          <div class="brand-tag">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>Analytics Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="view-nav" role="tablist">
+        <div class="nav-sec"><span>实时与概览</span></div>
+
+        <button type="button" class="nav-btn is-active" data-view="home" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="2"/>
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/>
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
+            </svg>
+          </span>
+          <span class="nav-l">报告首页</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="realtime" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.48"/>
+              <path d="M7.76 16.24a6 6 0 0 1 0-8.48"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              <path d="M4.93 19.07a10 10 0 0 1 0-14.14"/>
+            </svg>
+          </span>
+          <span class="nav-l">实时概览</span>
+          <em class="nav-badge is-live" id="nav-badge-rt">0</em>
+        </button>
+
+        <div class="nav-sec"><span>分析与线索跟单</span></div>
+
+        <button type="button" class="nav-btn" data-view="explore" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"/>
+              <circle cx="18" cy="6" r="2.5"/>
+              <circle cx="18" cy="18" r="2.5"/>
+              <path d="M6 8.5v5a4.5 4.5 0 0 0 4.5 4.5H15.5"/>
+              <path d="M8.5 6H15.5"/>
+            </svg>
+          </span>
+          <span class="nav-l">路径与线索探索</span>
+          <em class="nav-badge is-pink" id="nav-badge-leads">0</em>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="acquisition" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </span>
+          <span class="nav-l">流量获取与归因</span>
+          <em class="nav-badge is-teal" id="nav-badge-ga4">GA4</em>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="retention" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </span>
+          <span class="nav-l">留存与互动分析</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="audience" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8"/>
+              <path d="M3.6 15h16.8"/>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18"/>
+              <path d="M12 3a13.5 13.5 0 0 0 0 18"/>
+            </svg>
+          </span>
+          <span class="nav-l">地域时段与终端</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="spiders" role="tab">
+          <span class="nav-i" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="8" height="9" rx="4"/>
+              <path d="M10 8V6a2 2 0 0 1 4 0v2"/>
+              <path d="M8 11H4m4 3H3m5 2-3 2"/>
+              <path d="M16 11h4m-4 3h5m-5 2 3 2"/>
+            </svg>
+          </span>
+          <span class="nav-l">蜘蛛抓取监控</span>
+          <em class="nav-badge is-ai" id="nav-badge-spiders">0</em>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="miku-status-box">
+          <div class="miku-status-head">
+            <span class="live-dot"></span>
+            <strong>GA4 双向联控</strong>
+            <span class="status-pill-live">LIVE</span>
+          </div>
+          <div class="miku-status-meta">
+            <span class="prop-tag" id="side-ga4-prop">GA4 · 本地独立模式</span>
+            <span class="prop-tag is-mid" id="side-ga4-mid">可在设置中接入</span>
+          </div>
+          <div class="miku-status-sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+            </svg>
+            <small id="updated-at">正在同步...</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Area -->
+    <div class="main-wrap">
+      <!-- Pure GA4 Minimal Topbar (Global Search + Date Picker + Compare Toggle + Settings Gear) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mob-menu-btn" id="btn-mob-menu" aria-label="菜单">☰</button>
+          <div class="global-search-box">
+            <span class="gs-icon">⌕</span>
+            <input type="search" id="global-search" class="gs-input" placeholder="试着搜索：豆包、DeepSeek、百度、北京、高转化页面、线索号...">
+            <div class="gs-dropdown" id="gs-dropdown" hidden></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="rt-window-pill" id="rt-window-pill" hidden>⏱ 实时 30 分钟滚动窗口 · 每 15 秒自动刷新</span>
+          <div class="date-pills" id="range-group">
+            <button type="button" class="dp-btn" data-range="today">今日</button>
+            <button type="button" class="dp-btn" data-range="yesterday">昨日</button>
+            <button type="button" class="dp-btn is-active" data-range="7d">近 7 天</button>
+            <button type="button" class="dp-btn" data-range="30d">近 30 天</button>
+            <button type="button" class="dp-btn" data-range="all">全部</button>
+          </div>
+          <label class="compare-toggle" id="compare-wrap" title="在趋势图与指标卡叠加显示上一周期虚线对比">
+            <input type="checkbox" id="chk-compare" checked>
+            <span>对比上周期</span>
+          </label>
+          <button type="button" class="tool-icon-btn" id="btn-refresh" title="刷新数据">↻</button>
+          <button type="button" class="tool-icon-btn is-miku" id="btn-open-settings" title="数据流、MP补发与导出设置">⚙ 工具与导出</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ===============================================================
+             VIEW 1: HOME SNAPSHOT (Miku Insights + ECharts Compare Curve + Sankey!)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="home">
+          <!-- Hatsune Miku Daylight Welcome + Smart Auto-Insights -->
+          <article class="card miku-studio-banner">
+            <div class="miku-banner-left">
+              <div class="miku-chip"><span>01</span> MIKU 39 SMART INSIGHTS · 自动增长诊断</div>
+              <h2>GeoPulse · GEO &amp; GA4 全渠道增长驾驶舱</h2>
+              <div class="insight-cards-row" id="miku-insights-row">
+                <div class="insight-skeleton">正在计算本周期增长机会...</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- GA4 Signature Row: Left Multi-Select 5-KPI Overlay Trend | Right Live 30m Radar -->
+          <div class="grid-hero">
+            <article class="card ga-hero-card">
+              <div class="sc-tabs" data-metric-tabs="home" id="home-metric-tabs">
+                <button type="button" class="sc-tab is-active" data-metric="activeUsers" style="--mc:#39C5BB">
+                  <span><i class="mc-dot"></i>活跃用户</span><strong data-kpi="uv">0</strong><em data-kpid="uv">--</em>
+                </button>
+                <button type="button" class="sc-tab" data-metric="sessions" style="--mc:#7C6CF6">
+                  <span><i class="mc-dot"></i>会话数</span><strong data-kpi="sess">0</strong><em data-kpid="sess">--</em>
+                </button>
+                <button type="button" class="sc-tab" data-metric="engagementRate" style="--mc:#10B981">
+                  <span><i class="mc-dot"></i>互动率</span><strong data-kpi="eng">0%</strong><em data-kpid="eng">--</em>
+                </button>
+                <button type="button" class="sc-tab" data-metric="pageViews" style="--mc:#0EA5E9">
+                  <span><i class="mc-dot"></i>浏览量 PV</span><strong data-kpi="pv">0</strong><em data-kpid="pv">--</em>
+                </button>
+                <button type="button" class="sc-tab is-active" data-metric="leads" style="--mc:#E4007F">
+                  <span><i class="mc-dot"></i>关键转化</span><strong class="is-pink" data-kpi="leads">0</strong><em data-kpid="leads">--</em>
+                </button>
+              </div>
+              <div class="metric-preset-bar">
+                <span class="sub">点击上方指标卡可多选叠加对比（互动率自动独立右轴 %）</span>
+                <div class="preset-btns">
+                  <button type="button" class="preset-btn" data-mpreset="all">全部 5 项</button>
+                  <button type="button" class="preset-btn" data-mpreset="core">访客 + 转化</button>
+                  <button type="button" class="preset-btn" data-mpreset="traffic">流量 3 项</button>
+                  <button type="button" class="preset-btn" data-mpreset="single">仅活跃用户</button>
+                </div>
+              </div>
+              <div class="ec-box" id="ec-home-trend" style="height:285px;"></div>
+            </article>
+
+            <article class="card rt-mini-card-home">
+              <div class="rt-mini-head">
+                <span class="eyebrow">过去 30 分钟内的活跃用户数</span>
+                <strong class="rt-mini-big" id="home-rt-30m">0</strong>
+                <div class="rt-mini-sub">过去 5 分钟 <b id="home-rt-5m">0</b> 人 · 整体转化率 <b id="home-cvr">0%</b></div>
+              </div>
+              <div class="ec-box" id="ec-home-rt-bars" style="height:105px;"></div>
+              <div class="rt-mini-list-head"><span>活跃国家/城市</span><span>人数</span></div>
+              <div class="rt-mini-geos" id="home-rt-geos"></div>
+              <button type="button" class="link-foot-btn" id="btn-home-to-rt">查看实时概览地图 →</button>
+            </article>
+          </div>
+
+          <!-- GA4 Landing Page Explorer -->
+          <article class="card">
+            <div class="card-hd">
+              <div><span class="eyebrow">TOP LANDING PAGES</span><h3>高价值着陆页表现（总计行 · 行内占比条 · 点击排序）</h3></div>
+              <button type="button" class="btn-miku-sm" id="btn-home-to-explore">进入路径、漏斗与线索对账 →</button>
+            </div>
+            <div id="ex-home-pages"></div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 2: REALTIME OVERVIEW (Map + Overseas + 4 Clean Cards + Visitor Table!)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="realtime" hidden>
+          <div class="rt-bar">
+            <div class="rt-bar-l">
+              <span class="live-pill" id="rt-status-pill">正在同步实时探针...</span>
+              <div class="seg-tabs" id="rt-mode-tabs">
+                <button type="button" class="seg-t is-active" data-rt-mode="merged">双源融合 (探针+GA4)</button>
+                <button type="button" class="seg-t" data-rt-mode="ga4">仅 GA4 实时</button>
+                <button type="button" class="seg-t" data-rt-mode="GeoPulse">仅自建探针实时</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ECharts 5 Real China Geo Map + Floating 30m Overlay + Overseas Pill -->
+          <article class="card map-hero-card">
+            <div class="ec-map-wrap">
+              <div class="ec-box" id="ec-rt-map" style="height:430px;"></div>
+
+              <!-- Top-Right Overseas Visitors Indicator (Reconciles Map + Overseas === Total!) -->
+              <div class="rt-overseas-pill" id="rt-overseas-pill" hidden></div>
+
+              <!-- GA4 Left Floating White Overlay Card -->
+              <div class="rt-float-box">
+                <div class="rt-float-nums">
+                  <div><span>过去 30 分钟活跃用户</span><strong id="rt-30m">0</strong></div>
+                  <div><span>过去 5 分钟活跃用户</span><strong class="is-teal" id="rt-5m">0</strong></div>
+                </div>
+                <div class="rt-float-dual" id="rt-dual-line">自建探针 <b>0</b> 人 · GA4 实时 <b>0</b> 人</div>
+                <div class="ec-box" id="ec-rt-minbars" style="height:98px;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 Clean Non-Redundant Realtime Breakdown Cards (Zero #1 Duplication!) -->
+          <div class="grid-4">
+            <article class="card rt-card-clean">
+              <div class="rt-c-hd"><h4>来源渠道</h4><span id="rt-c1-tot">0 人</span></div>
+              <div class="rt-c-list" id="rt-c1-l"></div>
+            </article>
+            <article class="card rt-card-clean">
+              <div class="rt-c-hd"><h4>近 30 分热门页面</h4><span class="is-teal" id="rt-c2-tot">0 浏览</span></div>
+              <div class="rt-c-list" id="rt-c2-l"></div>
+            </article>
+            <article class="card rt-card-clean">
+              <div class="rt-c-hd"><h4>实时事件与转化</h4><span class="is-pink" id="rt-c3-tot">0 次</span></div>
+              <div class="rt-c-list" id="rt-c3-l"></div>
+            </article>
+            <article class="card rt-card-clean">
+              <div class="rt-c-hd"><h4>访问终端与环境</h4><span id="rt-c4-tot">0 人</span></div>
+              <div class="rt-c-list" id="rt-c4-l"></div>
+            </article>
+          </div>
+
+          <!-- Clean Single-Column Deduplicated Active Visitors Timeline (1 Visitor = 1 Row!) -->
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">ACTIVE VISITORS · LAST 30 MINUTES</span>
+                <h3>近 30 分钟在线访客时间线（按访客聚合去重 · 点击任意行查看完整轨迹）</h3>
+                <p class="card-sub" id="rt-vis-sub">每人合并为一行，按最近活跃时间倒序排列</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="ga-table">
+                <thead>
+                  <tr>
+                    <th>最近活跃</th>
+                    <th>访客 &amp; 归属地</th>
+                    <th>来源渠道</th>
+                    <th>已浏览路径（近 30 分钟）</th>
+                    <th>当前状态</th>
+                    <th class="num">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="rt-visitors-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 3: UNIFIED PATH, FUNNEL & SALES LEAD CRM (All in One Page!)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="explore" hidden>
+          <!-- Top Multi-Select 5-KPI Overlay Trend Card (Requested at Top of Explore!) -->
+          <article class="card ga-hero-card">
+            <div class="sc-tabs" data-metric-tabs="explore" id="exp-metric-tabs">
+              <button type="button" class="sc-tab is-active" data-metric="activeUsers" style="--mc:#39C5BB">
+                <span><i class="mc-dot"></i>活跃用户</span><strong data-kpi="uv">0</strong><em data-kpid="uv">--</em>
+              </button>
+              <button type="button" class="sc-tab" data-metric="sessions" style="--mc:#7C6CF6">
+                <span><i class="mc-dot"></i>会话数</span><strong data-kpi="sess">0</strong><em data-kpid="sess">--</em>
+              </button>
+              <button type="button" class="sc-tab" data-metric="engagementRate" style="--mc:#10B981">
+                <span><i class="mc-dot"></i>互动率</span><strong data-kpi="eng">0%</strong><em data-kpid="eng">--</em>
+              </button>
+              <button type="button" class="sc-tab" data-metric="pageViews" style="--mc:#0EA5E9">
+                <span><i class="mc-dot"></i>浏览量 PV</span><strong data-kpi="pv">0</strong><em data-kpid="pv">--</em>
+              </button>
+              <button type="button" class="sc-tab is-active" data-metric="leads" style="--mc:#E4007F">
+                <span><i class="mc-dot"></i>关键转化</span><strong class="is-pink" data-kpi="leads">0</strong><em data-kpid="leads">--</em>
+              </button>
+            </div>
+            <div class="metric-preset-bar">
+              <span class="sub">多指标自由组合叠加（与首页同步，点击上方卡片开关，互动率自动挂右轴 %）</span>
+              <div class="preset-btns">
+                <button type="button" class="preset-btn" data-mpreset="all">全部 5 项</button>
+                <button type="button" class="preset-btn" data-mpreset="core">访客 + 转化</button>
+                <button type="button" class="preset-btn" data-mpreset="traffic">流量 3 项</button>
+                <button type="button" class="preset-btn" data-mpreset="single">仅活跃用户</button>
+              </div>
+            </div>
+            <div class="ec-box" id="ec-exp-trend" style="height:275px;"></div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-hd">
+                <div><span class="eyebrow">ECHARTS FUNNEL EXPLORATION</span><h3>全链路 6 阶潜客梯形漏斗</h3></div>
+              </div>
+              <div class="ec-box" id="ec-exp-funnel" style="height:310px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-hd">
+                <div>
+                  <span class="eyebrow">MARKETING CHANNEL CVR RANKING</span>
+                  <h3>各营销渠道潜客转化率 (CVR %) 排行</h3>
+                  <p class="card-sub">已排除内部「收银台回访 / 直播间回流」与样本 &lt; 3 人的小渠道</p>
+                </div>
+              </div>
+              <div class="ec-box" id="ec-exp-cvr" style="height:290px;"></div>
+            </article>
+          </div>
+
+          <!-- Sales Lead CRM & Full Visitor Explorer (Directly under Funnel — Zero Page Switching!) -->
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">SALES LEAD CRM &amp; FULL VISITOR EXPLORER</span>
+                <h3 id="crm-view-title">高意向销售线索对账（认领 / 成交自动回传 GA4）</h3>
+                <p class="card-sub" id="crm-view-sub">仅展示已触发咨询弹窗或直达企微的真实线索，支持销售认领与复制对账卡片</p>
+              </div>
+              <div class="seg-tabs" id="crm-mode-tabs">
+                <button type="button" class="seg-t is-active" data-crm-mode="leads">高意向线索对账 <em id="cnt-leads">0</em></button>
+                <button type="button" class="seg-t" data-crm-mode="visitors">全量访客轨迹 <em id="cnt-visitors">0</em></button>
+              </div>
+            </div>
+
+            <!-- Mode A Sub-bar: Sales Lead Statuses -->
+            <div class="crm-bar" id="crm-bar-leads">
+              <div class="funnel-pills" id="lead-status-bar">
+                <button type="button" class="fp-btn is-active" data-status-filter="valid">全部线索 <em id="fn-valid">0</em></button>
+                <button type="button" class="fp-btn" data-status-filter="pending">待核对 <em id="fn-pending">0</em></button>
+                <button type="button" class="fp-btn" data-status-filter="confirmed">已认领 <em id="fn-confirmed">0</em></button>
+                <button type="button" class="fp-btn" data-status-filter="converted">已成交 <em id="fn-converted">0</em></button>
+                <button type="button" class="fp-btn" data-status-filter="test">已标测试 <em id="fn-test">0</em></button>
+                <label class="wecom-only-chk"><input type="checkbox" id="chk-wecom-only"> 仅直达企微 (<b id="cnt-wecom">0</b>)</label>
+              </div>
+              <div class="crm-right">
+                <input type="search" id="crm-search" class="ga-search" placeholder="🔍 搜索地区、课程、编号...">
+                <span class="pg-txt" id="stream-page-info">1-15</span>
+                <button type="button" class="pg-btn" id="stream-prev">‹</button>
+                <button type="button" class="pg-btn" id="stream-next">›</button>
+              </div>
+            </div>
+
+            <!-- Mode B Sub-bar: Full Visitors Channel Filters -->
+            <div class="crm-bar" id="crm-bar-visitors" hidden>
+              <div class="funnel-pills" id="vis-channel-bar">
+                <button type="button" class="fp-btn is-active" data-vis-filter="all">全部访客 <em id="vf-all">0</em></button>
+                <button type="button" class="fp-btn" data-vis-filter="ai">AI 大模型 <em id="vf-ai">0</em></button>
+                <button type="button" class="fp-btn" data-vis-filter="search">搜索引擎 <em id="vf-search">0</em></button>
+                <button type="button" class="fp-btn" data-vis-filter="social">微信与社交 <em id="vf-social">0</em></button>
+                <button type="button" class="fp-btn" data-vis-filter="converted">已触发咨询 <em id="vf-conv">0</em></button>
+                <button type="button" class="fp-btn" data-vis-filter="classroom">直播间回流 <em id="vf-classroom">0</em></button>
+              </div>
+              <div class="crm-right">
+                <input type="search" id="vis-search" class="ga-search" placeholder="🔍 搜索地区、编号、页面...">
+                <span class="pg-txt" id="vis-page-info">1-15</span>
+                <button type="button" class="pg-btn" id="vis-prev">‹</button>
+                <button type="button" class="pg-btn" id="vis-next">›</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="ga-table">
+                <thead id="crm-thead">
+                  <tr><th>线索号 / 时间</th><th>归属地 / 终端</th><th>引流渠道</th><th>转化动作与意向</th><th>浏览路径</th><th class="num">跟单操作</th></tr>
+                </thead>
+                <tbody id="stream-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Single Interactive Full-Trajectory Sankey (Hover = Full 3-Layer Trace + Exact Source/Result Tooltip; Click = Lock Node!) -->
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">FULL-TRAJECTORY PATH EXPLORATION · 悬停全链路穿透 / 点击锁定溯源</span>
+                <h3>全站用户访问路径与转化流向桑基图（来源渠道 ↔ 核心落地页 ↔ 转化结果）</h3>
+                <p class="card-sub">鼠标放到右侧「弹窗扫码咨询 / 直达企业微信」直接贯通左侧看来自哪个渠道；放到左侧渠道直接贯通右侧看转化去向；<b>点击任意节点可锁定只看该路径</b></p>
+              </div>
+              <div class="seg-tabs" id="sankey-quick-lock">
+                <button type="button" class="seg-t is-active" data-sk-lock="">全部路径</button>
+                <button type="button" class="seg-t" data-sk-lock="结果·弹窗扫码咨询">只看弹窗扫码来源</button>
+                <button type="button" class="seg-t" data-sk-lock="结果·直达企业微信">只看直达企微来源</button>
+              </div>
+            </div>
+            <div class="sankey-lock-banner" id="sankey-lock-banner" hidden>
+              <span id="sankey-lock-text"></span>
+              <button type="button" class="btn-outline" style="height:26px;padding:0 10px" id="btn-sankey-unlock">恢复全部路径</button>
+            </div>
+            <div class="ec-box" id="ec-exp-sankey" style="height:390px;"></div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 4: ACQUISITION (ECharts Daily Stacked Channel + Unified Explorer)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="acquisition" hidden>
+          <div class="grid-2-asym">
+            <article class="card">
+              <div class="card-hd">
+                <div><span class="eyebrow">DAILY CHANNEL STACK · ECHARTS</span><h3>每日获客渠道构成堆叠走势（AI / 搜索 / 社交 / 直达）</h3></div>
+              </div>
+              <div class="ec-box" id="ec-acq-stack" style="height:295px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-hd">
+                <div><span class="eyebrow">CHANNEL MIX DONUT</span><h3>渠道流量占比构成</h3></div>
+              </div>
+              <div class="ec-box" id="ec-acq-donut" style="height:295px;"></div>
+            </article>
+          </div>
+
+          <!-- GA4 Dimension-Switchable Acquisition Explorer (1 Clean Unified Control!) -->
+          <article class="card">
+            <div class="card-hd">
+              <div><span class="eyebrow">GA4 ATTRIBUTION &amp; SEARCH CONSOLE EXPLORER</span><h3>获客维度深度分析（支持自由切换 GA4 维度、搜索词库与豆包位次）</h3></div>
+              <div class="seg-tabs" id="acq-dim-tabs">
+                <button type="button" class="seg-t is-active" data-acq-dim="session">会话流量获取</button>
+                <button type="button" class="seg-t" data-acq-dim="first_user">首次用户获取</button>
+                <button type="button" class="seg-t" data-acq-dim="gsc_nb">GSC 拉新词</button>
+                <button type="button" class="seg-t" data-acq-dim="gsc_all">GSC 全部词</button>
+                <button type="button" class="seg-t" data-acq-dim="baidu_rt">百度实时词</button>
+                <button type="button" class="seg-t" data-acq-dim="ga4_ch">GA4 官方渠道</button>
+              </div>
+            </div>
+            <div id="ex-acq-main"></div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 5: RETENTION & ENGAGEMENT (ECharts Retention Curve + Rose Charts)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="retention" hidden>
+          <div class="grid-4">
+            <article class="card kpi-mini"><span>DAU / WAU 粘性</span><strong class="is-teal" id="ret-dw">0%</strong><small>DAU <b id="ret-dau">0</b> · WAU <b id="ret-wau">0</b></small></article>
+            <article class="card kpi-mini"><span>WAU / MAU 月活粘性</span><strong id="ret-wm">0%</strong><small>30日 MAU <b id="ret-mau">0</b></small></article>
+            <article class="card kpi-mini"><span>新访客转化率</span><strong id="ret-ncvr">0%</strong><small>新访客 <b id="ret-nuv">0</b> · 互动 <b id="ret-neng">0%</b></small></article>
+            <article class="card kpi-mini"><span>回访老客转化率</span><strong class="is-pink" id="ret-ocvr">0%</strong><small>回访 <b id="ret-ouv">0</b> · 互动 <b id="ret-oeng">0%</b></small></article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-hd"><div><span class="eyebrow">USER RETENTION CURVE</span><h3>D0 → D6 用户平均留存曲线</h3></div></div>
+              <div class="ec-box" id="ec-ret-curve" style="height:265px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-hd"><div><span class="eyebrow">SESSION DEPTH &amp; STAY TIME</span><h3>浏览深度与停留时长分布（南丁格尔玫瑰图）</h3></div></div>
+              <div class="ec-box" id="ec-ret-rose" style="height:265px;"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-hd"><div><span class="eyebrow">7-DAY COHORT HEATMAP</span><h3>近 7 日新增访客留存队列热力表</h3></div></div>
+              <div class="table-wrap">
+                <table class="ga-table cohort-tbl">
+                  <thead><tr><th>首访日</th><th class="num">新增</th><th class="num">D0</th><th class="num">D1</th><th class="num">D2</th><th class="num">D3</th><th class="num">D4</th><th class="num">D5</th><th class="num">D6</th></tr></thead>
+                  <tbody id="ret-cohort-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-hd"><div><span class="eyebrow">GA4 EVENTS EXPLORER</span><h3>全站事件探索表</h3></div></div>
+              <div id="ex-ret-events"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 6: AUDIENCE, 7x24 HEATMAP & TECH DETAILS (All ECharts 5!)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="audience" hidden>
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">ECHARTS 7 × 24 PEAK HEATMAP</span>
+                <h3>一周 7 天 × 24 小时访客活跃与咨询转化热力图</h3>
+                <p class="card-sub">黄金高峰：<strong id="hm-peak-txt" style="color:#E4007F">计算中...</strong></p>
+              </div>
+              <div class="seg-tabs" id="hm-mode-tabs">
+                <button type="button" class="seg-t is-active" data-hm-mode="pv">访问热度 (PV)</button>
+                <button type="button" class="seg-t" data-hm-mode="leads">咨询转化热度</button>
+              </div>
+            </div>
+            <div class="ec-box" id="ec-aud-heatmap" style="height:275px;"></div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-hd"><div><span class="eyebrow">CHINA CHOROPLETH MAP</span><h3>全国省份访客热度地图（支持缩放与悬停洞察）</h3></div></div>
+              <div class="ec-box" id="ec-aud-map" style="height:355px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-hd">
+                <div>
+                  <span class="eyebrow">OS DISTRIBUTION &amp; CONVERSION</span>
+                  <h3>操作系统分布与转化率 (CVR 对比)</h3>
+                  <p class="card-sub" id="aud-dev-summary">移动端 / 桌面端占比计算中...</p>
+                </div>
+              </div>
+              <div class="ec-box" id="ec-aud-tech" style="height:345px;"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-hd">
+              <div><span class="eyebrow">AUDIENCE &amp; TECH DATA EXPLORER</span><h3>城市、操作系统与浏览器转化明细探索表</h3></div>
+              <div class="seg-tabs" id="aud-dim-tabs">
+                <button type="button" class="seg-t is-active" data-aud-dim="cities">全部城市</button>
+                <button type="button" class="seg-t" data-aud-dim="os">操作系统 (OS)</button>
+                <button type="button" class="seg-t" data-aud-dim="browser">浏览器 / 内置环境</button>
+                <button type="button" class="seg-t" data-aud-dim="res">GA4 屏幕分辨率</button>
+              </div>
+            </div>
+            <div id="ex-aud-main"></div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 7: SPIDER & CRAWLER MONITOR (Isolated Bot Reading Analytics!)
+             =============================================================== -->
+        <section class="page-view" data-view-panel="spiders" hidden>
+          <div class="grid-4">
+            <article class="card kpi-mini">
+              <span>蜘蛛总读取次数</span>
+              <strong class="is-teal" id="sp-total">0</strong>
+              <small>覆盖独立页面 <b id="sp-pages">0</b> 页 · 识别 <b id="sp-types">0</b> 类蜘蛛</small>
+            </article>
+            <article class="card kpi-mini">
+              <span>搜索引擎蜘蛛</span>
+              <strong id="sp-search">0</strong>
+              <small>百度 / 必应 / 搜狗 / 夸克神马 / 360 / 谷歌</small>
+            </article>
+            <article class="card kpi-mini">
+              <span>AI 大模型蜘蛛</span>
+              <strong style="color:#7C6CF6" id="sp-ai">0</strong>
+              <small>Meta AI / 豆包字节 / DeepSeek / OpenAI</small>
+            </article>
+            <article class="card kpi-mini">
+              <span>无头与伪装巡检蜘蛛</span>
+              <strong class="is-pink" id="sp-headless">0</strong>
+              <small>上海/郑州伪装手机爬虫 · 已自动与真人隔离</small>
+            </article>
+          </div>
+
+          <div class="grid-2-asym">
+            <article class="card">
+              <div class="card-hd">
+                <div>
+                  <span class="eyebrow">SPIDER CRAWL TREND · ISOLATED BOT LOGS</span>
+                  <h3>蜘蛛读取频次走势（搜索引擎 / AI 大模型 / 无头伪装）</h3>
+                  <p class="card-sub">说明：仅统计触发前端渲染探针的蜘蛛与伪装巡检爬虫（已 100% 从真人访客与转化率中隔离）</p>
+                </div>
+              </div>
+              <div class="ec-box" id="ec-sp-trend" style="height:270px;"></div>
+            </article>
+            <article class="card">
+              <div class="card-hd">
+                <div>
+                  <span class="eyebrow">TOP SPIDER FAMILIES</span>
+                  <h3>各蜘蛛家族读取量排行</h3>
+                </div>
+              </div>
+              <div class="ec-box" id="ec-sp-rank" style="height:270px;"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">SPIDER COVERAGE DATA EXPLORER</span>
+                <h3>蜘蛛抓取汇总数据表（按蜘蛛家族 / 按被读取页面切换）</h3>
+              </div>
+              <div class="seg-tabs" id="sp-dim-tabs">
+                <button type="button" class="seg-t is-active" data-sp-dim="spider">按蜘蛛身份汇总</button>
+                <button type="button" class="seg-t" data-sp-dim="page">按被读取页面排行</button>
+              </div>
+            </div>
+            <div id="ex-sp-summary"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-hd">
+              <div>
+                <span class="eyebrow">RAW SPIDER READING LOGS · REALTIME AUDIT</span>
+                <h3>蜘蛛读取明细数据表（逐条记录被抓页面、归属地、IP 与 UA）</h3>
+              </div>
+            </div>
+            <div class="crm-bar">
+              <div class="funnel-pills" id="sp-cat-bar">
+                <button type="button" class="fp-btn is-active" data-sp-cat="all">全部蜘蛛 <em id="spf-all">0</em></button>
+                <button type="button" class="fp-btn" data-sp-cat="search">搜索引擎 <em id="spf-search">0</em></button>
+                <button type="button" class="fp-btn" data-sp-cat="ai">AI 大模型 <em id="spf-ai">0</em></button>
+                <button type="button" class="fp-btn" data-sp-cat="headless">无头与伪装 <em id="spf-headless">0</em></button>
+                <button type="button" class="fp-btn" data-sp-cat="other">SEO 工具/其他 <em id="spf-other">0</em></button>
+              </div>
+              <div class="crm-right">
+                <input type="search" id="sp-search-input" class="ga-search" placeholder="🔍 搜索蜘蛛名、页面路径、地区、IP、UA...">
+                <span class="pg-txt" id="sp-page-info">1-20</span>
+                <button type="button" class="pg-btn" id="sp-prev">‹</button>
+                <button type="button" class="pg-btn" id="sp-next">›</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="ga-table">
+                <thead>
+                  <tr>
+                    <th style="width:128px;">读取时间</th>
+                    <th style="width:230px;">蜘蛛身份与分类</th>
+                    <th>被读取页面与路径</th>
+                    <th style="width:170px;">归属地 / 脱敏 IP</th>
+                    <th>原始 User-Agent 特征</th>
+                  </tr>
+                </thead>
+                <tbody id="sp-logs-tbody">
+                  <tr><td colspan="5" class="empty-td">正在加载蜘蛛读取日志...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings, GA4 MP Bridge & Export Drawer (Keeps Main Canvas 100% Pure!) -->
+  <div class="drawer-backdrop" id="settings-backdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="drawer-hd">
+        <div><span class="eyebrow">DATA STREAM &amp; TOOLS</span><h3>数据流配置、MP 服务端补发与导出</h3></div>
+        <button type="button" class="drawer-x" id="settings-close">&times;</button>
+      </div>
+      <div class="drawer-bd">
+        <div class="set-group">
+          <label class="set-lbl">统计站点切换</label>
+          <select id="site-select" class="set-select">
+            <option value="example.com">主站点 · example.com</option>
+            <option value="all">全部站点汇总</option>
+            <option value="staging.example.com">测试站 · staging.example.com</option>
+          </select>
+        </div>
+        <div class="set-group">
+          <label class="set-lbl">数据过滤与导出工具</label>
+          <div class="set-btn-grid">
+            <button type="button" class="btn-outline is-on" id="btn-global-ex-test">已排除内部测试</button>
+            <button type="button" class="btn-outline" id="btn-copy-notrack">复制本机免统计链接</button>
+            <button type="button" class="btn-miku-sm" id="btn-export-leads">导出销售对账单 CSV</button>
+            <button type="button" class="btn-outline" id="btn-export">导出全量明细 CSV</button>
+            <button type="button" class="btn-outline" id="btn-clear-staging" hidden>清空测试站脏数据</button>
+            <button type="button" class="btn-outline" id="btn-logout">锁定退出控制台</button>
+          </div>
+        </div>
+        <div class="set-group">
+          <label class="set-lbl">GA4 Measurement Protocol 服务端补发（国内防漏报）</label>
+          <div class="set-mp-meta" id="set-mp-meta">GA4 Measurement Protocol · 今日补发 0 条</div>
+          <div class="set-btn-grid" style="margin-top:8px;">
+            <button type="button" class="btn-miku-sm" id="btn-ga4-mp-toggle">MP 实时补发：已开启</button>
+            <button type="button" class="btn-pink-sm" id="btn-ga4-mp-test">发送测试事件</button>
+            <button type="button" class="btn-outline" id="btn-ga4-backfill">一键补推今日流量</button>
+            <button type="button" class="btn-outline" id="btn-ga4-refresh">强制刷新 GA4 API</button>
+          </div>
+          <div class="set-mp-logs" id="set-mp-logs"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Visitor Journey Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="drawer-hd">
+        <div><span class="eyebrow" id="drawer-eyebrow">VISITOR JOURNEY</span><h3 id="drawer-title">访客完整轨迹</h3></div>
+        <div class="drawer-acts">
+          <button type="button" class="btn-miku-sm" id="drawer-copy-btn">复制对账文本</button>
+          <button type="button" class="drawer-x" id="drawer-close">&times;</button>
+        </div>
+      </div>
+      <div class="drawer-bd" id="drawer-body"><div class="empty-box">加载中...</div></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/echarts.min.js?v=20261218v8"></script>
+  <script src="/app.js?v=v9l" defer></script>
+</body>
+</html>
